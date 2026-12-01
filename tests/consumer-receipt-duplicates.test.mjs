@@ -163,11 +163,3 @@ test('many unique keys and equivalent escaped keys remain deterministic', () => 
   assert.ok(!inspect(control).errors.some((error) => error.code === 'DUPLICATE_KEY'));
   duplicate(String.raw`{${members.join(',')},"\u006bey-511":0}`);
 });
-
-test('ordinary complete, incomplete, and invalid receipts retain their statuses', () => {
-  assert.equal(inspect(raw()).status, 'METADATA_COMPLETE');
-  const incomplete = complete(); incomplete.consumer_run.type_check.exit_code = 1;
-  assert.equal(inspect(JSON.stringify(incomplete)).status, 'INCOMPLETE');
-  const invalid = complete(); invalid.producer.source_sha = 'not-a-sha';
-  assert.equal(inspect(JSON.stringify(invalid)).status, 'INVALID');
-});

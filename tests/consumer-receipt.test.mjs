@@ -257,10 +257,15 @@ test('CLI exit codes: complete 0, incomplete 1, invalid 2', () => {
   const ok = run(put('ok.json', JSON.stringify(complete())));
   assert.equal(ok.status, 0);
   assert.equal(JSON.parse(ok.stdout).status, 'METADATA_COMPLETE');
-  const t = complete(); t.producer.base_sha = null;
-  const inc = run(put('inc.json', JSON.stringify(t)));
+  const incomplete = complete();
+  incomplete.consumer_run.type_check.exit_code = 1;
+  const inc = run(put('inc.json', JSON.stringify(incomplete)));
   assert.equal(inc.status, 1);
-  assert.equal(JSON.parse(inc.stdout).status, 'INCOMPLETE');
+  const report = JSON.parse(inc.stdout);
+  assert.equal(report.status, 'INCOMPLETE');
+  assert.deepEqual(report.errors, [
+    { code: 'NONZERO_EXIT', path: 'consumer_run.type_check.exit_code' },
+  ]);
   const t2 = complete(); t2.producer.base_sha = SECRET;
   const bad = run(put('bad.json', JSON.stringify(t2)));
   assert.equal(bad.status, 2);
