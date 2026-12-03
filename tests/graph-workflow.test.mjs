@@ -103,7 +103,7 @@ const RUN_HASHES = [
   'a5039e61a6dca124de9784da36be04ba47b52fea62a42141d42f2683f5382ebc',
   'ea361369198a7c59d4716a55e4ed212fe7446391ceb64f12fe6800b3cd2851fb',
   '22bbab74255640ae4f397f460cd7d51165ee26feff77e30d22f6eb73c78c808a',
-  'dac040890c034b00f747b293be89a56505609bf1f20c47a6c844201a504a092f',
+  '42cb9204f2ea4fd11eee71a7105bc723ec325c5d9eac239a03ed75920364a391',
 ];
 const RUN_NAMES = ['Install pinned Entire CLI', 'Install graph plugin', 'Export graph snapshot', 'Write agent instructions'];
 function enforcePolicy(text) {
@@ -152,7 +152,7 @@ function enforcePolicy(text) {
   assert.equal(graphArtifact.with['retention-days'], 90);
   keys(instructionsArtifact.with, ['name', 'path', 'if-no-files-found', 'include-hidden-files']);
   assert.equal(instructionsArtifact.with.name, 'entire-graph-instructions-${{ github.sha }}');
-  assert.equal(instructionsArtifact.with.path, '.entire/graph-agent.md\nAGENTS.md\nCLAUDE.md\n');
+  assert.equal(instructionsArtifact.with.path, '.entire/agent-guide.md\n.entire/graph-agent.md\nAGENTS.md\nCLAUDE.md\n');
   assert.equal(instructionsArtifact.with['include-hidden-files'], true);
   return workflow;
 }
