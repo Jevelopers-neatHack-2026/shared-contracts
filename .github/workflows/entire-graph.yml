@@ -68,11 +68,15 @@ jobs:
       - name: Write agent instructions
         run: |
           set -euo pipefail
-          entire graph init-agents --repo .
+          entire graph setup --repo . --no-claude-hook
+          for instructions in .entire/agent-guide.md .entire/graph-agent.md AGENTS.md CLAUDE.md; do
+            test -s "$instructions"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: entire-graph-instructions-${{ github.sha }}
           path: |
+            .entire/agent-guide.md
             .entire/graph-agent.md
             AGENTS.md
             CLAUDE.md
